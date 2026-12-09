@@ -68,3 +68,17 @@ C_rep adjusts contact coverage for one process step (exam read). It does not
 adjust for gradability (C2), referral (C3), attendance (C4), treatment, or
 visual outcome. Effective process coverage would require at least C2 and C3.
 Effective coverage of DR care is outcome-anchored (visual acuity) and is out of scope.
+
+## Exam definitions (REM A29 section F, audited 2026-12-09)
+| Item | 2023 | 2024 | 2025 |
+|---|---|---|---|
+| Retinography captured | 29101695 | 29101695 | 29201016 |
+| Fundus exam by ophthalmologist (no / with alteration) | 29101693/94 | 29101693/94 | 29201014/15 |
+| Reports received (HD and local; no / with suspected alteration) | 29101696-99 | 29101696-99 | 29101696-99 |
+| Total column | Col01 | Col01 | Col01 |
+| P4 persons with current fundus exam (Dec cut-off, Col01) | P4190950 | P4190950 | P4190950 |
+
+- Report fraction (per exam): definition A, retinography only (the only modality with a taken/reported split).
+- Person bounds: definition B, retinography + ophthalmologist exam, because P4 counts persons
+  with any fundus evaluation. Both still omit fundus exams outside A29 section F, so the
+  alignment assumption (A2) fails where E < P (2025 nationally).
