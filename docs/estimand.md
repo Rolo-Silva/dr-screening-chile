@@ -43,11 +43,20 @@ Computed per facility and summed (tighter than pooled bounds), then divided by D
 |---|---|---|
 | C0 contact | persons with exam taken (P) | P4 (persons), A29 F (exams) |
 | C1 reported | persons with >= 1 reported exam (P_R) | bounded only (above) |
-| C2 conclusive | persons with >= 1 gradable reported exam (P_G) | no; ungradable share u external |
+| C2 conclusive | persons with a conclusive outcome by the rule below (P_G) | no; ungradable share u external |
 | C3 referred if positive | screen-positive or ungradable persons referred | no |
 | C4 seen | referred persons seen by ophthalmology | no |
 
-C2 = C1 * (1 - u). Sensitivity range for u from external sources only:
+Person-level conclusive rule (C2), from the NHS DESP action ordering
+(R3AM1 > R3AM0 > R3SM1 > R2M1 > R1M1 > R2M0 > U > R3SM0 > R1M0 > R0M0;
+the most urgent eye sets the action):
+- conclusive if both eyes are gradable, or if any gradable eye shows
+  referable disease (ranked above U);
+- not conclusive if one eye is ungradable and the gradable eye shows no
+  referable disease (the person's outcome is U: repeat imaging or slit lamp).
+Chilean guidance (GES 31 quick guide 2016) does not define ungradable handling.
+
+C2 = C1 * (1 - u), with u the share of persons whose outcome is U. Sensitivity range for u from external sources only:
 DART clinical validation 20/1123 exams ungradable (1.8%, selected sample;
 Arenas-Cavalli 2021, doi:10.1038/s41433-020-01366-0); Diabetic Eye Screening
 Wales 6.4-9.0% of participants per year 2021-22 to 2023-24 (PHW annual
