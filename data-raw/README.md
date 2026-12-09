@@ -1,7 +1,9 @@
 # data-raw
 
 ## rem_extract/
-Rows filtered from DEIS open REM files (SerieA<year>, SerieP<year>, 2023-2025), no other changes:
+Rows filtered from the verified single copy in ~/Documents/SERIES REM (see rem_sources.csv for path,
+MD5 and DEIS version; all 2023-2025 files are preliminary). Produced by extract_year() in
+R/source.R, which checks MD5 first; equivalent to (with CR removed):
 
     grep -E ';(29101695|29201016|29101696|29101697|29101698|29101699);' SerieA<year>  > a29_<year>.txt
     grep -E ';(29101693|29101694|29201014|29201015);'                   SerieA<year>  > expl_<year>.txt
