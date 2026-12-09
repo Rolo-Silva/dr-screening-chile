@@ -15,3 +15,10 @@ P4190950 = persons under PSCV control with fundus exam in the last 12 months at 
 
 ## verified_national.csv
 Figures verified by hand on 2026-12-08 (excess there uses definition B: retinography + fundus examination).
+
+## Release used (audit 2026-12-09)
+- 2025 SerieA: DEIS release dated 2026-10-22 (inside SERIE_REM_2025.zip, 7,127,194 lines).
+  An earlier extract dated 2026-06-08 had ~25% fewer rows per month and is not used.
+- 2023 SerieA: file dated 2024-06-19; 2024 SerieA: file dated 2025-07-31. Later DEIS
+  releases for these years have not been checked.
+- SerieP2025 is identical in both 2025 releases (same MD5).
