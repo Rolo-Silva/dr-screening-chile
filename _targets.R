@@ -22,6 +22,15 @@ list(
     section_f_by_service(read_rem_extract(a29_file), read_rem_extract(expl_file), read_rem_extract(p4_file), years),
     pattern = map(a29_file, expl_file, p4_file, years)),
   tar_target(suspicion, suspicion_share(read_rem_extract(a29_file), years), pattern = map(a29_file, years)),
+  tar_target(facility_pattern, facility_patterns(read_a29_cols(a29_file), years), pattern = map(a29_file, years)),
+  tar_target(pattern_summary, summarise_patterns(facility_pattern)),
+  tar_target(platform, platform_summary(read_a29_cols(a29_file), years), pattern = map(a29_file, years)),
+  tar_target(decomposition_csv, {
+    dir.create("output", showWarnings = FALSE)
+    write.csv(pattern_summary, "output/missing_by_facility_pattern.csv", row.names = FALSE)
+    write.csv(platform, "output/reports_by_platform.csv", row.names = FALSE)
+    c("output/missing_by_facility_pattern.csv", "output/reports_by_platform.csv")
+  }, format = "file"),
   tar_target(rem_bounds, bounds_by_definition(service_year), pattern = map(service_year)),
   tar_target(rem_bounds_csv, {
     path <- "output/rem_person_bounds.csv"
