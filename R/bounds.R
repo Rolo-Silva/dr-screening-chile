@@ -67,3 +67,10 @@ national_person_fraction <- function(r, k) {
     upper = pmin(1, r * (1 + k))
   )
 }
+
+#' Conclusive (gradable) coverage from report-adjusted coverage and an
+#' external ungradable share u (vector for sensitivity analysis).
+conclusive_coverage <- function(reported_coverage, ungradable_share) {
+  stopifnot(all(ungradable_share >= 0 & ungradable_share <= 1))
+  reported_coverage * (1 - ungradable_share)
+}

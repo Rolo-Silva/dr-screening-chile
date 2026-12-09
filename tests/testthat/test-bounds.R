@@ -28,3 +28,7 @@ test_that("registration-gap scenario imputes network fraction", {
   out <- impute_zero_report(c(100, 50), c(60, 0), "registration_gap")
   expect_equal(out, c(60, 30))
 })
+
+test_that("conclusive coverage scales by gradable share", {
+  expect_equal(conclusive_coverage(0.5, c(0, 0.08)), c(0.5, 0.46))
+})

@@ -1,5 +1,9 @@
 # Report-adjusted DR screening coverage: operational definition
 
+Name: report-adjusted screening coverage. It is an upper bound on conclusive
+screening coverage, not effective (process) coverage: a report can state that
+the image is ungradable.
+
 ## Estimand
 Proportion of the population with diabetes (D) who had a diabetic retinopathy
 screening retinography that was reported (graded) in the reference period:
@@ -34,7 +38,24 @@ Computed per facility and summed (tighter than pooled bounds), then divided by D
 - as_recorded: zero means not reported (lower).
 - registration_gap: impute the network report fraction (upper sensitivity).
 
+## Screening cascade (persons, share of D)
+| Step | Quantity | Observed in REM? |
+|---|---|---|
+| C0 contact | persons with exam taken (P) | P4 (persons), A29 F (exams) |
+| C1 reported | persons with >= 1 reported exam (P_R) | bounded only (above) |
+| C2 conclusive | persons with >= 1 gradable reported exam (P_G) | no; ungradable share u external |
+| C3 referred if positive | screen-positive or ungradable persons referred | no |
+| C4 seen | referred persons seen by ophthalmology | no |
+
+C2 = C1 * (1 - u). Sensitivity range for u from external sources only:
+DART clinical validation 20/1123 exams ungradable (1.8%, selected sample;
+Arenas-Cavalli 2021, doi:10.1038/s41433-020-01366-0); Diabetic Eye Screening
+Wales 6.4-9.0% of participants per year 2021-22 to 2023-24 (PHW annual
+statistical report 2023-24). Ungradable results are usually referred or
+recalled, so they are a failure of C2 but not necessarily of C3.
+
 ## Not effective coverage
-C_rep adjusts contact coverage for one process-quality step (exam read). It
-does not adjust for referral completion, treatment, or visual outcome.
+C_rep adjusts contact coverage for one process step (exam read). It does not
+adjust for gradability (C2), referral (C3), attendance (C4), treatment, or
+visual outcome. Effective process coverage would require at least C2 and C3.
 Effective coverage of DR care is outcome-anchored (visual acuity) and is out of scope.
