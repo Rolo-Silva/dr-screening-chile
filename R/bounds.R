@@ -24,9 +24,12 @@ report_fraction <- function(exams_taken, exams_reported) {
 person_reported_bounds <- function(exams_taken, exams_reported, persons) {
   stopifnot(
     length(exams_taken) == length(exams_reported),
-    length(exams_taken) == length(persons),
-    all(exams_reported <= exams_taken, na.rm = TRUE)
+    length(exams_taken) == length(persons)
   )
+  if (any(exams_reported > exams_taken, na.rm = TRUE)) {
+    warning("Reports exceed exams in some units (lag or cross-unit reporting): capped at exams.")
+    exams_reported <- pmin(exams_reported, exams_taken)
+  }
   surplus <- exams_taken - persons
   if (any(surplus < 0, na.rm = TRUE)) {
     warning("Persons exceed exams in some units: alignment assumption fails there.")
