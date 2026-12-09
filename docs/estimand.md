@@ -43,6 +43,7 @@ Computed per facility and summed (tighter than pooled bounds), then divided by D
 |---|---|---|
 | C0 contact | persons with exam taken (P) | P4 (persons), A29 F (exams) |
 | C1 reported | persons with >= 1 reported exam (P_R) | bounded only (above) |
+| C1b result delivered | results delivered to the person (A29 F 29101700/01; 29201017/18 in 2025), exams not persons | yes, as counts |
 | C2 conclusive | persons with a conclusive outcome by the rule below (P_G) | no; ungradable share u external |
 | C3 referred if positive | screen-positive or ungradable persons referred | no |
 | C4 seen | referred persons seen by ophthalmology | no |
@@ -82,3 +83,13 @@ Effective coverage of DR care is outcome-anchored (visual acuity) and is out of 
 - Person bounds: definition B, retinography + ophthalmologist exam, because P4 counts persons
   with any fundus evaluation. Both still omit fundus exams outside A29 section F, so the
   alignment assumption (A2) fails where E < P (2025 nationally).
+
+## Meaning of "reported" (REM manual 2025-2026, Series A, A29 section F)
+- Section F covers diabetic retinopathy screening of persons with DM2 **in UAPO** only.
+- Retinographies are uploaded to Hospital Digital or a local platform, where AI or an
+  ophthalmologist classifies them as without alteration or with suspected alteration; the
+  suspected ones must be read by an ophthalmologist. The two rows per platform therefore count
+  uploaded-and-classified images, not ophthalmologist reports. R/E is an upload-and-
+  classification fraction.
+- The manual states that a result is valid for one year "or the period the specialist deems
+  appropriate according to the findings". Only the 2025-2026 manual was checked.
