@@ -1,4 +1,23 @@
-# Report-adjusted DR screening coverage: operational definition
+# DR screening coverage from REM: operational definition
+
+**Decision (2026-12-09, Rolando):** the per-exam report/classification fraction r is not used
+to adjust coverage, because missing results cannot be separated from incomplete recording.
+Main estimand: screening contact coverage (retinography or fundus examination taken).
+r and its decomposition are reported as a finding about the recording system.
+
+## Main estimand
+    C_taken = P / D
+P = persons under PSCV control with a fundus evaluation in the last 12 months (P4, December
+cut-off); D = population with diabetes. Exam counts from A29 section F (UAPO only) are used to
+describe volume and the exam/person excess, not to replace P.
+
+## Secondary: recording completeness (descriptive)
+- r = R / E by year, platform (HD vs local) and facility pattern (zero results,
+  results exceeding captures, other). Not a coverage adjustment.
+- Person-level bounds on P_R / P and the C2 cascade below are kept as a sensitivity analysis
+  showing how far coverage could fall if missing results were true non-classification.
+
+---
 
 Name: report-adjusted screening coverage. It is an upper bound on conclusive
 screening coverage, not effective (process) coverage: a report can state that
