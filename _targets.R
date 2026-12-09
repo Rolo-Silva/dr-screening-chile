@@ -11,6 +11,7 @@ list(
   tar_target(service_year,
     section_f_by_service(read_rem_extract(a29_file), read_rem_extract(expl_file), read_rem_extract(p4_file), years),
     pattern = map(a29_file, expl_file, p4_file, years)),
+  tar_target(suspicion, suspicion_share(read_rem_extract(a29_file), years), pattern = map(a29_file, years)),
   tar_target(rem_bounds, bounds_by_definition(service_year), pattern = map(service_year)),
   tar_target(rem_bounds_csv, {
     path <- "output/rem_person_bounds.csv"

@@ -63,3 +63,13 @@ bounds_by_definition <- function(svc) {
                services_reports_above_exams = sum(R > E))
   }))
 }
+
+#' Share of reports with suspected alteration, by service and source (HD / local).
+suspicion_share <- function(a29, year) {
+  r <- a29[a29$code %in% reported_codes, ]
+  r$suspected <- r$code %in% c("29101697", "29101699")
+  r$source <- ifelse(r$code %in% c("29101696", "29101697"), "HD", "local")
+  out <- aggregate(col01 ~ service + source + suspected, r, sum)
+  out$year <- year
+  out
+}
